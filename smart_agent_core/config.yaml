@@ -1,5 +1,5 @@
 name: SmartAgent AI Core
-version: 0.0.259
+version: 0.0.260
 slug: smart_agent_core
 description: 'SmartAgent 网关、管理界面和 AI 推理核心，运行于家庭助理插件环境。
 
@@ -30,8 +30,8 @@ options:
   auth_token: ''
   ha_time_zone: Asia/Shanghai
   legacy_event_time_zone: ''
-  trace_compression_enabled: false
-  trace_tiering_enabled: false
+  trace_compression_enabled: true
+  trace_tiering_enabled: true
   log_level: INFO
   license_key: ''
   deploy_name: ''
