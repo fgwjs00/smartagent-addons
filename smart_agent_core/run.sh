@@ -69,12 +69,6 @@ STEWARD_DEVICE_DELEGATION_ENABLED="$(read_addon_option 'steward_device_delegatio
 STEWARD_EVENTS_TOKEN="$(read_addon_option 'steward_events_token')"
 STEWARD_HOUSEHOLD_ID="$(read_addon_option 'steward_household_id')"
 STEWARD_CHANNEL_TIMEOUT_SECONDS="$(read_addon_option 'steward_channel_timeout_seconds')"
-GOAL_SCHEDULE_CONTROLLER_ENABLED="$(read_addon_option 'goal_schedule_controller_enabled')"
-GOAL_SCHEDULE_SITE_ID="$(read_addon_option 'goal_schedule_site_id')"
-GOAL_SCHEDULE_INTERVAL_SECONDS="$(read_addon_option 'goal_schedule_interval_seconds')"
-GOAL_SCHEDULE_RECOVERY_WINDOW_SECONDS="$(read_addon_option 'goal_schedule_recovery_window_seconds')"
-GOAL_SCHEDULE_LOOKAHEAD_SECONDS="$(read_addon_option 'goal_schedule_lookahead_seconds')"
-GOAL_SCHEDULE_MAX_WINDOW_DAYS="$(read_addon_option 'goal_schedule_max_window_days')"
 
 if [ -z "${HA_URL}" ] || [ "${HA_URL}" = "null" ]; then
     HA_URL="http://supervisor/core"
@@ -381,21 +375,6 @@ if [ -n "${PROACTIVE_VERIFIED_OUTCOME_INTEGRITY_SECRET}" ]; then
         exit 1
     fi
 fi
-case "$(printf '%s' "${GOAL_SCHEDULE_CONTROLLER_ENABLED}" | tr '[:upper:]' '[:lower:]')" in
-    1|true|yes|on)
-        GOAL_SCHEDULE_CONTROLLER_ENABLED="true"
-        ;;
-    ""|0|false|no|off|null)
-        GOAL_SCHEDULE_CONTROLLER_ENABLED="false"
-        ;;
-    *)
-        echo "[SmartAgent] goal_schedule_controller_enabled is invalid" >&2
-        exit 1
-        ;;
-esac
-if [ "${GOAL_SCHEDULE_SITE_ID}" = "null" ]; then
-    GOAL_SCHEDULE_SITE_ID=""
-fi
 export SA_HA_URL="${HA_URL}"
 export SA_HA_WEB_URL="${HA_WEB_URL:-${SA_HA_WEB_URL:-http://homeassistant:8123}}"
 export SA_HA_TOKEN="${HA_TOKEN}"
@@ -448,12 +427,6 @@ export SA_STEWARD_DEVICE_DELEGATION_ENABLED="${STEWARD_DEVICE_DELEGATION_ENABLED
 export SA_STEWARD_EVENTS_TOKEN="${STEWARD_EVENTS_TOKEN}"
 export SA_STEWARD_HOUSEHOLD_ID="${STEWARD_HOUSEHOLD_ID}"
 export SA_STEWARD_CHANNEL_TIMEOUT_SECONDS="${STEWARD_CHANNEL_TIMEOUT_SECONDS}"
-export SA_GOAL_SCHEDULE_CONTROLLER_ENABLED="${GOAL_SCHEDULE_CONTROLLER_ENABLED}"
-export SA_GOAL_SCHEDULE_SITE_ID="${GOAL_SCHEDULE_SITE_ID}"
-export SA_GOAL_SCHEDULE_INTERVAL_SECONDS="${GOAL_SCHEDULE_INTERVAL_SECONDS}"
-export SA_GOAL_SCHEDULE_RECOVERY_WINDOW_SECONDS="${GOAL_SCHEDULE_RECOVERY_WINDOW_SECONDS}"
-export SA_GOAL_SCHEDULE_LOOKAHEAD_SECONDS="${GOAL_SCHEDULE_LOOKAHEAD_SECONDS}"
-export SA_GOAL_SCHEDULE_MAX_WINDOW_DAYS="${GOAL_SCHEDULE_MAX_WINDOW_DAYS}"
 
 APP_BOOTSTRAP="/app/api_server_bootstrap.py"
 RELEASE_SEAL_FILE="${SA_RELEASE_SEAL_FILE:-/app/.release_sealed}"
