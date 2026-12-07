@@ -1,5 +1,5 @@
 name: SmartAgent AI Core
-version: 0.0.262
+version: 0.0.263
 slug: smart_agent_core
 description: 'SmartAgent 网关、管理界面和 AI 推理核心，运行于家庭助理插件环境。
 
@@ -104,4 +104,5 @@ environment:
   SA_STEWARD_HOUSEHOLD_ID: ''
   SA_STEWARD_CHANNEL_TIMEOUT_SECONDS: '5'
   SA_STEWARD_MODEL_INGRESS_PORT: '18105'
+  SA_AUTO_SYNC_INTEGRATION: 'true'
 image: crpi-sijm6r9k7e2benib.cn-hangzhou.personal.cr.aliyuncs.com/fgwjs00/smart_agent

@@ -427,6 +427,18 @@ export SA_STEWARD_DEVICE_DELEGATION_ENABLED="${STEWARD_DEVICE_DELEGATION_ENABLED
 export SA_STEWARD_EVENTS_TOKEN="${STEWARD_EVENTS_TOKEN}"
 export SA_STEWARD_HOUSEHOLD_ID="${STEWARD_HOUSEHOLD_ID}"
 export SA_STEWARD_CHANNEL_TIMEOUT_SECONDS="${STEWARD_CHANNEL_TIMEOUT_SECONDS}"
+if [ -z "${SA_AUTO_SYNC_INTEGRATION:-}" ] || [ "${SA_AUTO_SYNC_INTEGRATION:-}" = "null" ]; then
+    SA_AUTO_SYNC_INTEGRATION="true"
+fi
+case "$(printf '%s' "${SA_AUTO_SYNC_INTEGRATION}" | tr '[:upper:]' '[:lower:]')" in
+    false|0|no|off)
+        SA_AUTO_SYNC_INTEGRATION="false"
+        ;;
+    *)
+        SA_AUTO_SYNC_INTEGRATION="true"
+        ;;
+esac
+export SA_AUTO_SYNC_INTEGRATION
 
 APP_BOOTSTRAP="/app/api_server_bootstrap.py"
 RELEASE_SEAL_FILE="${SA_RELEASE_SEAL_FILE:-/app/.release_sealed}"
